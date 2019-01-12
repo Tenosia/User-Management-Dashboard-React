@@ -2,24 +2,23 @@ const FETCH_USERS_START = 'FETCH_USERS_START'
 const FETCH_USERS_SUCCESS = 'FETCH_USERS_SUCCESS'
 const FETCH_USERS_FAILED = 'FETCH_USERS_FAILED'
 
-export function fetchStart() {
+const fetchStart = () => {
   return {
     type: FETCH_USERS_START
   }
 }
 
-export function fetchSuccess(user, cookies) {
+const fetchSuccess = (users) => {
   return {
     type: FETCH_USERS_SUCCESS,
-    payload: user,
-    cookie: cookies
+    payload: users
   }
 }
 
-export function fetchFailed(status) {
+const fetchFailed = (error) => {
   return {
     type: FETCH_USERS_FAILED,
-    respStatus: status
+    error: error
   }
 }
 
@@ -71,7 +70,8 @@ const usersReducer = (state = initialState, action) => {
         ...state,
         isFailed: true,
         isFetching: false,
-        isSucceed: false
+        isSucceed: false,
+        error: action.payload
       };
     default:
       return state;
